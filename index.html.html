@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midea Store Chile - Experiencia Oficial e-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mideaBlue: '#007dc5',
+                        mideaDark: '#212529',
+                        mideaLight: '#f8f9fa',
+                        mideaOrange: '#ff6a00',
+                        mideaGray: '#6c757d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white font-sans antialiased text-mideaDark">
+
+    <div class="bg-mideaLight border-b border-gray-200 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center font-medium text-mideaGray">
+            <div class="flex items-center space-x-2">
+                <span class="bg-mideaBlue text-white font-bold px-2 py-0.5 rounded text-[10px] uppercase">PROMO</span>
+                <span><i class="fa-solid fa-truck-fast text-mideaBlue mr-1"></i> Despacho gratis RM por compras sobre $100.000</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <span class="hover:text-mideaBlue cursor-pointer">Ayuda <i class="fa-solid fa-chevron-down text-[10px]"></i></span>
+                <span class="hover:text-mideaBlue cursor-pointer"><i class="fa-solid fa-user mr-1"></i> Mi Cuenta</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+            
+            <div onclick="navigate('home')" class="cursor-pointer select-none">
+                <div class="bg-mideaBlue text-white font-black text-2xl px-6 py-2 rounded-sm tracking-tight">
+                    Midea
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-4 text-sm font-bold text-gray-700">
+                
+                <div class="relative group">
+                    <button onclick="filterCategory('lavado')" class="px-3 py-2 hover:text-mideaBlue transition flex items-center space-x-1">
+                        <span>Lavado y Secado</span>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-[550px] bg-white rounded-lg shadow-xl border border-gray-100 hidden group-hover:block p-6 z-50">
+                        <div class="grid grid-cols-3 gap-6">
+                            <div>
+                                <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Lavadoras</p>
+                                <ul class="text-xs text-mideaGray font-medium space-y-2">
+                                    <li onclick="filterCategory('lavado')" class="hover:text-mideaBlue cursor-pointer">Carga frontal</li>
+                                    <li onclick="filterCategory('lavado')" class="hover:text-mideaBlue cursor-pointer">Carga superior</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Secadoras</p>
+                                <ul class="text-xs text-mideaGray font-medium space-y-2">
+                                    <li onclick="filterCategory('lavado')" class="hover:text-mideaBlue cursor-pointer">Ventilación</li>
+                                    <li onclick="filterCategory('lavado')" class="hover:text-mideaBlue cursor-pointer">Condensación</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-red-500 border-b pb-1 mb-2 uppercase">Servicios Adicionales</p>
+                                <ul class="text-xs space-y-2 font-bold">
+                                    <li onclick="openIndividualServicePortal('instalacion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-wrench mr-1"></i> Instalaciones</li>
+                                    <li onclick="openIndividualServicePortal('mantencion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-soap mr-1"></i> Mantenciones</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <button onclick="filterCategory('agua')" class="px-3 py-2 hover:text-mideaBlue transition">Agua Caliente</button>
+                    <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-100 hidden group-hover:block p-4 z-50">
+                        <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Equipos</p>
+                        <ul class="text-xs text-mideaGray font-medium space-y-2 mb-4">
+                            <li onclick="filterCategory('agua')" class="hover:text-mideaBlue cursor-pointer">Termos Eléctricos</li>
+                            <li onclick="filterCategory('agua')" class="hover:text-mideaBlue cursor-pointer">Calefon</li>
+                        </ul>
+                        <p class="text-xs font-bold text-red-500 border-b pb-1 mb-2 uppercase">Servicios Adicionales</p>
+                        <div class="text-xs space-y-2 font-bold">
+                            <p onclick="openIndividualServicePortal('instalacion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-wrench mr-1"></i> Instalaciones</p>
+                            <p onclick="openIndividualServicePortal('mantencion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-soap mr-1"></i> Mantenciones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <button onclick="filterCategory('clima')" class="px-3 py-2 text-mideaOrange hover:opacity-80 transition"><i class="fa-solid fa-snowflake mr-1"></i> Climatización</button>
+                    <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-100 hidden group-hover:block p-4 z-50">
+                        <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Equipos</p>
+                        <ul class="text-xs text-mideaGray font-medium space-y-2 mb-4">
+                            <li onclick="filterCategory('clima')" class="hover:text-mideaBlue cursor-pointer">Split Residencial</li>
+                        </ul>
+                        <p class="text-xs font-bold text-red-500 border-b pb-1 mb-2 uppercase">Servicios Adicionales</p>
+                        <div class="text-xs space-y-2 font-bold">
+                            <p onclick="openIndividualServicePortal('instalacion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-wrench mr-1"></i> Instalaciones</p>
+                            <p onclick="openIndividualServicePortal('mantencion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-soap mr-1"></i> Mantenciones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <button onclick="filterCategory('refrigeracion')" class="px-3 py-2 hover:text-mideaBlue transition">Refrigeración</button>
+                    <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-100 hidden group-hover:block p-4 z-50">
+                        <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Equipos</p>
+                        <ul class="text-xs text-mideaGray font-medium space-y-2 mb-4">
+                            <li onclick="filterCategory('refrigeracion')" class="hover:text-mideaBlue cursor-pointer">Side by Side / No Frost</li>
+                        </ul>
+                        <p class="text-xs font-bold text-red-500 border-b pb-1 mb-2 uppercase">Servicios Adicionales</p>
+                        <div class="text-xs space-y-2 font-bold">
+                            <p onclick="openIndividualServicePortal('instalacion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-wrench mr-1"></i> Instalaciones</p>
+                            <p onclick="openIndividualServicePortal('mantencion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-soap mr-1"></i> Mantenciones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <button onclick="filterCategory('cocina')" class="px-3 py-2 hover:text-mideaBlue transition">Cocina</button>
+                    <div class="absolute left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-100 hidden group-hover:block p-4 z-50">
+                        <p class="text-xs font-bold text-gray-900 border-b pb-1 mb-2 uppercase">Equipos</p>
+                        <ul class="text-xs text-mideaGray font-medium space-y-2 mb-4">
+                            <li onclick="filterCategory('cocina')" class="hover:text-mideaBlue cursor-pointer">Encimeras y Hornos</li>
+                        </ul>
+                        <p class="text-xs font-bold text-red-500 border-b pb-1 mb-2 uppercase">Servicios Adicionales</p>
+                        <div class="text-xs space-y-2 font-bold">
+                            <p onclick="openIndividualServicePortal('instalacion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-wrench mr-1"></i> Instalaciones</p>
+                            <p onclick="openIndividualServicePortal('mantencion')" class="text-mideaBlue hover:underline cursor-pointer"><i class="fa-solid fa-soap mr-1"></i> Mantenciones</p>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="relative w-64">
+                <input type="text" placeholder="¿Qué buscas?" class="w-full bg-gray-50 border border-gray-300 rounded-md py-1.5 pl-4 pr-10 text-xs focus:outline-none focus:border-mideaBlue">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-mideaGray text-xs"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <div id="view-home" class="space-y-6 block">
+            <div class="bg-gradient-to-r from-slate-900 to-blue-900 rounded-xl p-8 text-white h-64 flex flex-col justify-center shadow-sm">
+                <h1 class="text-3xl font-extrabold mb-1">Midea Store Oficial</h1>
+                <p class="text-xs opacity-80 max-w-md">Despliega el menú superior de categorías para añadir servicios adicionales o explorar productos de alta fidelidad.</p>
+                <button onclick="filterCategory('all')" class="mt-4 bg-mideaBlue text-white font-bold px-4 py-2 rounded text-xs w-max hover:bg-blue-600 transition">Explorar Todo el Catálogo</button>
+            </div>
+        </div>
+
+        <div id="view-catalog" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row gap-6">
+                <div class="w-full md:w-56 space-y-4">
+                    <div class="bg-mideaLight p-4 border border-gray-200 rounded">
+                        <h3 class="font-bold text-xs uppercase text-gray-500 mb-3 tracking-wider">Filtros de Línea</h3>
+                        <div class="space-y-2 text-xs font-semibold text-gray-700">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('all')" id="filter-all"> <span>Mostrar Todo</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('lavado')" id="filter-lavado"> <span>Lavado y Secado</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('clima')" id="filter-clima"> <span>Climatización</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('refrigeracion')" id="filter-refrigeracion"> <span>Refrigeración</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('cocina')" id="filter-cocina"> <span>Cocina</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="cat" onclick="filterCategory('agua')" id="filter-agua"> <span>Agua Caliente</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <div class="flex justify-between items-center mb-4 border-b pb-2">
+                        <h2 class="text-lg font-bold" id="catalog-title">Productos</h2>
+                        <span class="text-xs text-mideaGray font-medium" id="catalog-count">--</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="product-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-pdp" class="hidden space-y-4">
+            <button onclick="navigate('catalog')" class="text-xs font-bold text-mideaBlue hover:underline"><i class="fa-solid fa-arrow-left mr-1"></i> Volver al listado</button>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-gray-200 p-6 rounded-lg">
+                <div class="lg:col-span-5 flex items-center justify-center bg-mideaLight rounded p-4 h-80" id="pdp-image-container"></div>
+
+                <div class="lg:col-span-4 space-y-4">
+                    <span class="text-[10px] font-bold text-mideaBlue uppercase tracking-wider block" id="pdp-tag">Midea Store</span>
+                    <h1 class="text-xl font-bold text-gray-900" id="pdp-title">--</h1>
+                    <p class="text-xs text-mideaGray" id="pdp-model">Modelo: --</p>
+                    <hr>
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase text-gray-500">Especificaciones:</p>
+                        <ul class="text-xs text-gray-600 space-y-1.5 list-disc list-inside" id="pdp-specs"></ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 bg-mideaLight p-4 border border-gray-200 rounded-md space-y-4">
+                    <div>
+                        <span class="text-[10px] text-mideaGray font-semibold uppercase block">Precio Internet</span>
+                        <span class="text-2xl font-black text-gray-900" id="pdp-price">$0</span>
+                    </div>
+
+                    <div class="border-t pt-3 space-y-3">
+                        <p class="text-xs font-bold text-gray-700 uppercase tracking-tight"><i class="fa-solid fa-screwdriver-wrench text-mideaBlue mr-1"></i> Servicios Adicionales:</p>
+                        
+                        <div class="bg-white p-2.5 rounded border border-gray-200 text-xs space-y-1">
+                            <label class="flex items-center space-x-2 font-bold cursor-pointer">
+                                <input type="checkbox" id="check-install" onchange="updateLivePrice()" class="rounded border-gray-300 text-mideaBlue focus:ring-mideaBlue">
+                                <span>Añadir Instalación de Fábrica</span>
+                            </label>
+                            <p class="text-mideaBlue font-bold pl-5" id="label-install-price">+$0</p>
+                            <span onclick="openModal('instalacion')" class="text-[10px] text-mideaBlue underline pl-5 block cursor-pointer hover:text-blue-700 font-medium">Revisa términos y condiciones aquí</span>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded border border-gray-200 text-xs space-y-1">
+                            <label class="flex items-center space-x-2 font-bold cursor-pointer">
+                                <input type="checkbox" id="check-maintenance" onchange="updateLivePrice()" class="rounded border-gray-300 text-mideaBlue focus:ring-mideaBlue">
+                                <span>Añadir Mantención Preventiva</span>
+                            </label>
+                            <p class="text-mideaBlue font-bold pl-5" id="label-maintenance-price">+$0</p>
+                            <span onclick="openModal('mantencion')" class="text-[10px] text-mideaBlue underline pl-5 block cursor-pointer hover:text-blue-700 font-medium">Revisa términos y condiciones aquí</span>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded border border-gray-200 text-xs space-y-2">
+                            <p class="font-bold">Garantía Extendida:</p>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="radio-garantia" value="0" checked onchange="updateLivePrice()"> <span>Garantía base oficial</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="radio-garantia" value="24990" onchange="updateLivePrice()"> <span>+1 Año (+$24.990)</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="radio-garantia" value="39990" onchange="updateLivePrice()"> <span>+2 Años (+$39.990)</span></label>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t pt-2">
+                        <span class="text-xs font-bold text-gray-500 uppercase">Subtotal Bolsa:</span>
+                        <span class="text-xl font-black text-mideaBlue" id="pdp-total-live">$0</span>
+                    </div>
+
+                    <button onclick="checkoutSummary()" class="w-full bg-mideaBlue hover:bg-blue-600 text-white font-bold py-2.5 rounded text-xs uppercase tracking-wider transition">
+                        Añadir a la Bolsa
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-servicios-portal" class="hidden space-y-6">
+            <div class="border-b pb-3">
+                <h1 class="text-xl font-bold" id="portal-service-title">Contratación de Servicios Técnicos Individuales</h1>
+                <p class="text-xs text-mideaGray mt-0.5">Configura y adquiere tu asistencia técnica oficial de forma independiente eligiendo tu tipo de producto.</p>
+            </div>
+
+            <div class="max-w-2xl bg-white border border-gray-200 p-6 rounded-lg space-y-6 shadow-sm mx-auto">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="bg-blue-100 text-mideaBlue font-bold px-2 py-0.5 rounded text-[10px] uppercase" id="portal-service-badge">SERVICIO ADICIONAL</span>
+                        <h3 class="font-bold text-lg text-gray-900 mt-1" id="portal-service-name">--</h3>
+                    </div>
+                    <span class="text-2xl font-black text-mideaBlue" id="portal-service-price">$0</span>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase text-gray-700">Selecciona el producto para el servicio:</label>
+                    <select id="portal-product-selector" onchange="onPortalProductChange()" class="w-full bg-gray-50 border border-gray-300 text-xs rounded-md p-2.5 focus:ring-mideaBlue focus:border-mideaBlue font-medium">
+                        </select>
+                </div>
+                
+                <p class="text-xs text-gray-600 leading-relaxed" id="portal-service-desc">--</p>
+                
+                <div class="bg-mideaLight p-4 rounded text-xs space-y-2 border border-gray-100">
+                    <p class="font-bold text-gray-800 uppercase tracking-wider">Alcances Técnicos y Limitaciones:</p>
+                    <ul class="list-disc list-inside space-y-1 text-mideaGray" id="portal-service-legal-list"></ul>
+                </div>
+
+                <div class="pt-2 border-t flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <span id="portal-service-link-terms" class="text-xs text-mideaBlue underline font-bold cursor-pointer hover:text-blue-700">Revisa términos y condiciones aquí</span>
+                    <button onclick="addPortalServiceToCart()" class="w-full sm:w-auto bg-mideaBlue hover:bg-blue-600 text-white font-bold py-2 px-6 rounded text-xs uppercase tracking-wider transition">Añadir Servicio a la Bolsa</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-summary" class="hidden max-w-lg mx-auto bg-white p-6 border border-gray-200 rounded-lg text-center space-y-4 shadow-lg">
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto text-green-600 text-xl"><i class="fa-solid fa-check"></i></div>
+            <h2 class="text-lg font-bold text-gray-900">Bolsa de Compra Actualizada</h2>
+            
+            <div id="checkout-receipt-content" class="bg-mideaLight p-4 rounded text-left text-xs space-y-2.5 border border-gray-100"></div>
+
+            <div class="flex space-x-3 pt-2">
+                <button onclick="navigate('catalog')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-mideaDark font-bold py-2 rounded text-xs transition">Continuar en la tienda</button>
+                <button onclick="alert('Redirigiendo de forma segura a Webpay...')" class="flex-1 bg-mideaBlue hover:bg-blue-600 text-white font-bold py-2 rounded text-xs transition">Proceder al Pago</button>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="legal-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white w-full max-w-2xl rounded-lg shadow-xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="bg-mideaBlue text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold text-sm uppercase tracking-wider" id="modal-title">Términos y Condiciones Legales</h3>
+                <button onclick="closeModal()" class="text-white hover:opacity-70 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-xs text-gray-600 space-y-4 leading-relaxed" id="modal-body"></div>
+            <div class="bg-gray-50 p-3 border-t text-right">
+                <button onclick="closeModal()" class="bg-mideaDark text-white font-bold px-4 py-1.5 rounded text-xs hover:bg-gray-800 transition">Entendido, Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-24 border-t border-gray-200 bg-mideaLight py-6 text-center text-xs text-mideaGray font-medium">
+        <p>Midea Store Chile - Plataforma de Simulación Autorizada de Venta e Integración de Servicios © 2026</p>
+    </footer>
+
+    <script>
+        const productsDatabase = [
+            {
+                id: 1,
+                title: "Lavadora de Carga Frontal 12KG Inverter HealthGuard Care",
+                category: "lavado",
+                model: "MF110W120B/T",
+                price: 339990,
+                svgColor: "#475569",
+                svgType: "lavadora",
+                specs: ["Capacidad de 12 kg ideal para uso diario", "Limpieza de tambor mediante desarme completo incluido en mantenciones", "Motor Inverter Quattro de alta eficiencia y bajo ruido"],
+                services: { install: 29990, maintenance: 34990 },
+                legal: {
+                    install: "• Posicionamiento de manguera de desagüe (altura normativa 60-90 cm).<br>• Puntos de agua y desagüe a menos de 1 metro.<br>• No incluye gasfitería, carpintería ni intervenciones estructurales al inmueble.",
+                    maintenance: "1-Limpieza de filtro de sedimentos.<br>2-Limpieza de filtro de sólidos.<br>3-Limpieza exterior del Producto.<br>4-Limpieza de fuelle (sello de puerta).<br>5-Limpieza de dispensador de detergente.<br>6-Limpieza de tambor (desarme completo).<br>7-Test de ciclo de funcionamiento.<br>• No incluye repuestos. • Las mantenciones se enfocan en el producto, no incluyen modificaciones al inmueble."
+                }
+            },
+            {
+                id: 2,
+                title: "Termo Eléctrico 80 Litros Cobre Esmaltado",
+                category: "agua",
+                model: "MTE-80-E3",
+                price: 149990,
+                svgColor: "#0284c7",
+                svgType: "termo",
+                specs: ["Tanque esmaltado de zafiro de alta resistencia", "Revisión y reemplazo del ánodo de magnesio en mantención", "Aislamiento de poliuretano de alta densidad para ahorro de energía"],
+                services: { install: 34990, maintenance: 39990 },
+                legal: {
+                    install: "▪ SERVICIO DE CONEXIÓN INICIAL.<br>• Instalación debe cumplir con aspectos normativos indicados en el manual de usuario.<br>• No incluye intervenciones a inmueble, muro o desagües.",
+                    maintenance: "• Incluye Ánodo de magnesio básico.<p>1-Revisión de conexiones eléctricas/parámetros.<br>2-Limpieza de estanque interno (eliminación de sarro).<br>3-Revisión y limpieza de resistencia eléctrica.<br>4-Revisión y reemplazo del ánodo de magnesio (anticorrosión).<br>• Otros repuestos se venden por separado."
+                }
+            },
+            {
+                id: 3,
+                title: "Aire Acondicionado Split Inverter 12000 BTU Frío/Calor",
+                category: "clima",
+                model: "MSAFB-12HRDN1",
+                price: 279990,
+                svgColor: "#ea580c",
+                svgType: "split",
+                specs: ["Eficiencia energética Inverter clase A++", "Filtro purificador de aire de alta densidad", "Control remoto con funciones inteligentes configurables"],
+                services: { install: 79990, maintenance: 39990 },
+                legal: {
+                    install: "• Conexión eléctrica y montaje de unidad interior y exterior en muro apto.<br>• No incluye intervenciones a inmuebles ni canalizaciones empotradas complejas.",
+                    maintenance: "• Limpieza profunda de filtros, evaporador y bandeja de condensación.<p>• Inspección de presión de refrigerante y consumo de energía eléctrica."
+                }
+            },
+            {
+                id: 4,
+                title: "Refrigerador No Frost Side by Side 520L Inox",
+                category: "refrigeracion",
+                model: "MDRS592FGF01D",
+                price: 499990,
+                svgColor: "#64748b",
+                svgType: "refrigerador",
+                specs: ["Gran capacidad neta de 520 Litros", "Cambio de sentido de puertas de ser necesario en instalación", "Limpieza de área de compresor y condensador en mantención"],
+                services: { install: 19990, maintenance: 29990 },
+                legal: {
+                    install: "1-Desembalaje y retiro de protecciones.<br>2-Montaje y desmontaje de puertas y cambio de sentido si es necesario.<br>3-Nivelación mediante patas ajustables.<br>• Excluye traslado del producto a más de 5 metros.",
+                    maintenance: "1-Suministro y cambio de filtro de agua (si aplica).<br>2-Limpieza exterior del Producto.<br>3-Limpieza del área del compresor y del condensador.<br>4-Verificación de temperatura de compartimientos.<br>• Filtro de agua se cobra como repuesto adicional."
+                }
+            },
+            {
+                id: 5,
+                title: "Encimera Cristal Gas Natural 4 Quemadores Empotrable",
+                category: "cocina",
+                model: "MGC-460GEXS",
+                price: 129990,
+                svgColor: "#0f172a",
+                svgType: "encimera",
+                specs: ["Cubierta de vidrio templado negro de alta resistencia", "Incluye transformación de tipo de gas en instalación", "Limpieza de inyectores y quemadores en mantención"],
+                services: { install: 24990, maintenance: 24990 },
+                legal: {
+                    install: "▪ SERVICIO DE CONEXIÓN INICIAL.<br>• Incluye transformación de tipo de gas.<br>• Instalación debe cumplir con normativa DS66/2007 SEC.",
+                    maintenance: "1-Limpieza general de quemadores e inyectores de gas.<br>2-Verificación y limpieza de termopares / sistemas de seguridad.<br>3-Revisión de fugas de conexiones de gas.<br>• Instalación debe cumplir con normativa DS66/2007 SEC."
+                }
+            }
+        ];
+
+        let currentActiveProduct = null;
+        let currentPortalServiceType = ''; // 'instalacion' o 'mantencion'
+
+        function getProductSVG(type, color) {
+            if (type === "lavadora") {
+                return `<svg class="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="5"/><circle cx="12" cy="13" r="3"/><circle cx="8" cy="6" r="1"/><circle cx="11" cy="6" r="1"/><circle cx="14" cy="6" r="1"/></svg>`;
+            } else if (type === "termo") {
+                return `<svg class="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="4"/><path d="M10 6h4M10 18h4"/><circle cx="12" cy="12" r="2"/></svg>`;
+            } else if (type === "split") {
+                return `<svg class="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5"><rect x="2" y="5" width="20" height="8" rx="1"/><path d="M6 13v2M10 13v2M14 13v2M18 13v2M4 9h16"/></svg>`;
+            } else if (type === "refrigerador") {
+                return `<svg class="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 2v20M8 7v4M13 9v4"/></svg>`;
+            } else {
+                return `<svg class="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="7" cy="9" r="1.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="7" cy="14" r="1.5"/><circle cx="17" cy="14" r="1.5"/></svg>`;
+            }
+        }
+
+        function navigate(viewId) {
+            const views = ['view-home', 'view-catalog', 'view-pdp', 'view-servicios-portal', 'view-summary'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function filterCategory(cat) {
+            navigate('catalog');
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const radio = document.getElementById('filter-' + cat);
+            if(radio) radio.checked = true;
+
+            const filtered = cat === 'all' ? productsDatabase : productsDatabase.filter(p => p.category === cat);
+            
+            document.getElementById('catalog-title').innerText = cat === 'all' ? 'Todos los Productos Midea' : `Categoría: ${cat.toUpperCase()}`;
+            document.getElementById('catalog-count').innerText = `${filtered.length} artículo(s) disponible(s)`;
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div onclick="openPDP(${p.id})" class="bg-white p-4 border border-gray-200 rounded hover:border-mideaBlue transition shadow-sm cursor-pointer flex flex-col justify-between">
+                        <div class="bg-mideaLight rounded p-4 flex items-center justify-center h-48 mb-3">
+                            ${getProductSVG(p.svgType, p.svgColor)}
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-xs text-gray-800 hover:text-mideaBlue transition line-clamp-2">${p.title}</h3>
+                            <p class="text-[10px] text-mideaGray">Modelo: ${p.model}</p>
+                            <p class="text-base font-black text-gray-900 mt-2">$${p.price.toLocaleString('es-CL')}</p>
+                            <div class="text-[10px] text-mideaBlue font-bold mt-2 pt-2 border-t flex items-center space-x-1">
+                                <i class="fa-solid fa-screwdriver-wrench text-[9px]"></i> <span>Asistencias de fábrica disponibles</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openPDP(id) {
+            const prod = productsDatabase.find(p => p.id === id);
+            currentActiveProduct = prod;
+            navigate('pdp');
+
+            document.getElementById('pdp-image-container').innerHTML = getProductSVG(prod.svgType, prod.svgColor);
+            document.getElementById('pdp-title').innerText = prod.title;
+            document.getElementById('pdp-model').innerText = `Modelo: ${prod.model}`;
+            document.getElementById('pdp-price').innerText = `$${prod.price.toLocaleString('es-CL')}`;
+            document.getElementById('pdp-tag').innerText = `Midea | ${prod.category.toUpperCase()}`;
+
+            document.getElementById('check-install').checked = false;
+            document.getElementById('check-maintenance').checked = false;
+            document.getElementsByName('radio-garantia')[0].checked = true;
+
+            document.getElementById('label-install-price').innerText = `+$${prod.services.install.toLocaleString('es-CL')}`;
+            document.getElementById('label-maintenance-price').innerText = `+$${prod.services.maintenance.toLocaleString('es-CL')}`;
+
+            const specsUl = document.getElementById('pdp-specs');
+            specsUl.innerHTML = '';
+            prod.specs.forEach(s => specsUl.innerHTML += `<li>${s}</li>`);
+
+            updateLivePrice();
+        }
+
+        function updateLivePrice() {
+            if (!currentActiveProduct) return;
+            let total = currentActiveProduct.price;
+
+            if (document.getElementById('check-install').checked) {
+                total += currentActiveProduct.services.install;
+            }
+            if (document.getElementById('check-maintenance').checked) {
+                total += currentActiveProduct.services.maintenance;
+            }
+
+            const radios = document.getElementsByName('radio-garantia');
+            for(let r of radios) {
+                if (r.checked) {
+                    total += parseInt(r.value);
+                    break;
+                }
+            }
+            document.getElementById('pdp-total-live').innerText = `$${total.toLocaleString('es-CL')}`;
+        }
+
+        // LÓGICA DEL NUEVO PORTAL DE SERVICIO INDIVIDUAL CON SELECTOR
+        function openIndividualServicePortal(serviceType) {
+            currentPortalServiceType = serviceType;
+            navigate('servicios-portal');
+
+            // Setear el título y estilo visual básico
+            const isInstall = serviceType === 'instalacion';
+            document.getElementById('portal-service-name').innerText = isInstall ? "Servicio de Instalación Autorizado Oficial" : "Servicio de Mantención Preventiva Certificado";
+            document.getElementById('portal-service-badge').innerText = isInstall ? "INSTALACIONES INDIVIDUALES" : "MANTENCIONES INDIVIDUALES";
+            document.getElementById('portal-service-badge').className = isInstall ? "bg-blue-100 text-mideaBlue font-bold px-2 py-0.5 rounded text-[10px] uppercase" : "bg-orange-100 text-mideaOrange font-bold px-2 py-0.5 rounded text-[10px] uppercase";
+
+            // Llenar el selector de productos dinámicamente con la base de datos
+            const selector = document.getElementById('portal-product-selector');
+            selector.innerHTML = '';
+            productsDatabase.forEach(p => {
+                selector.innerHTML += `<option value="${p.id}">Línea ${p.category.toUpperCase()} — (${p.title})</option>`;
+            });
+
+            // Forzar actualización inicial
+            onPortalProductChange();
+        }
+
+        // Actualiza el precio y las condiciones técnicas en tiempo real cuando el cliente cambia el selector
+        function onPortalProductChange() {
+            const productId = document.getElementById('portal-product-selector').value;
+            const selectedProduct = productsDatabase.find(p => p.id == productId);
+            const isInstall = currentPortalServiceType === 'instalacion';
+
+            const price = isInstall ? selectedProduct.services.install : selectedProduct.services.maintenance;
+            const legalText = isInstall ? selectedProduct.legal.install : selectedProduct.legal.maintenance;
+
+            // Renderizado dinámico en el recuadro
+            document.getElementById('portal-service-price').innerText = `$${price.toLocaleString('es-CL')}`;
+            document.getElementById('portal-service-desc').innerText = isInstall 
+                ? `Módulo para el correcto desembalaje, calce normativo y conexión eléctrica/hidráulica autorizada de tu equipo de la línea ${selectedProduct.category.toUpperCase()}.`
+                : `Plan integral de higienización profunda, desarme técnico e inspección in situ para extender el rendimiento de tu máquina de la línea ${selectedProduct.category.toUpperCase()}.`;
+
+            document.getElementById('portal-service-legal-list').innerHTML = legalText;
+            
+            // Asignar el comportamiento dinámico al link de T&C
+            document.getElementById('portal-service-link-terms').onclick = function() {
+                openModal(currentPortalServiceType);
+            };
+        }
+
+        function addPortalServiceToCart() {
+            const productId = document.getElementById('portal-product-selector').value;
+            const selectedProduct = productsDatabase.find(p => p.id == productId);
+            const isInstall = currentPortalServiceType === 'instalacion';
+
+            const sName = isInstall ? `Instalación Individual — Línea ${selectedProduct.category.toUpperCase()}` : `Mantención Individual — Línea ${selectedProduct.category.toUpperCase()}`;
+            const sPrice = isInstall ? selectedProduct.services.install : selectedProduct.services.maintenance;
+
+            navigate('summary');
+            const receipt = document.getElementById('checkout-receipt-content');
+            
+            let html = `<p class="font-bold text-mideaBlue border-b border-gray-200 pb-2 mb-2 text-center text-sm">🛒 Detalle de Servicios Contratados</p>`;
+            html += `<div class="flex justify-between font-bold text-gray-900"><span>🛠️ ${sName}</span> <span>$${sPrice.toLocaleString('es-CL')}</span></div>`;
+            html += `<p class="text-[11px] text-mideaGray mt-1">Equipo asignado: ${selectedProduct.title}</p>`;
+            html += `<div class="flex justify-between font-black text-sm border-t border-gray-300 pt-3 mt-4 text-mideaBlue"><span>TOTAL GENERAL:</span> <span>$${sPrice.toLocaleString('es-CL')}</span></div>`;
+            
+            receipt.innerHTML = html;
+        }
+
+        // CONTROL DEL SUBMIT DE COMPRA EN FICHA DE PRODUCTO
+        function checkoutSummary() {
+            navigate('summary');
+            const receipt = document.getElementById('checkout-receipt-content');
+            
+            let html = `<p class="font-bold text-gray-900 border-b pb-2 mb-2 text-sm text-center">🛒 Detalle de tu Bolsa de Compra</p>`;
+            let grandTotal = currentActiveProduct.price;
+            
+            html += `<div class="flex justify-between font-medium text-gray-800"><span>📦 ${currentActiveProduct.title}</span> <span class="font-bold">$${currentActiveProduct.price.toLocaleString('es-CL')}</span></div>`;
+
+            if (document.getElementById('check-install').checked) {
+                grandTotal += currentActiveProduct.services.install;
+                html += `<div class="flex flex-col text-mideaBlue font-medium mt-1 pl-2 border-l-2 border-mideaBlue py-0.5">
+                    <div class="flex justify-between"><span>🛠️ Servicio de Instalación de Fábrica</span> <span>+$${currentActiveProduct.services.install.toLocaleString('es-CL')}</span></div>
+                </div>`;
+            }
+
+            if (document.getElementById('check-maintenance').checked) {
+                grandTotal += currentActiveProduct.services.maintenance;
+                html += `<div class="flex flex-col text-green-600 font-medium mt-1 pl-2 border-l-2 border-green-600 py-0.5">
+                    <div class="flex justify-between"><span>🧼 Mantenimiento Preventivo Autorizado</span> <span>+$${currentActiveProduct.services.maintenance.toLocaleString('es-CL')}</span></div>
+                </div>`;
+            }
+
+            const radios = document.getElementsByName('radio-garantia');
+            for(let r of radios) {
+                if (r.checked && parseInt(r.value) > 0) {
+                    grandTotal += parseInt(r.value);
+                    html += `<div class="flex justify-between text-purple-600 font-medium mt-1 pl-2 border-l-2 border-purple-600 py-0.5"><span>🛡️ Seguro Extensión Garantía</span> <span>+$${parseInt(r.value).toLocaleString('es-CL')}</span></div>`;
+                }
+            }
+
+            html += `<div class="flex justify-between font-black text-sm border-t border-gray-300 pt-3 mt-4 text-mideaBlue"><span>TOTAL CONSOLIDADO:</span> <span>$${grandTotal.toLocaleString('es-CL')}</span></div>`;
+            receipt.innerHTML = html;
+        }
+
+        // CONTROL DEL MODAL DE TÉRMINOS Y CONDICIONES ORIGINALES
+        function openModal(key) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            title.innerText = key === 'instalacion' ? 'Términos de Instalación de Fábrica' : 'Términos de Mantenciones Preventivas';
+            
+            if (key === 'instalacion') {
+                body.innerHTML = `
+                    <p class="font-bold text-gray-900">CONDICIONES GENERALES Y EXCLUSIONES DE INSTALACIÓN:</p>
+                    <p class="mt-2">• No incluye intervenciones estructurales a inmuebles, muros ni desagües de albañilería.</p>
+                    <p>• Los puntos de agua y desagüe deben estar activos y a menos de 1 metro de distancia del punto final de calce.</p>
+                    <p>• Altura de manguera de desagüe en lavadoras debe cumplir obligatoriamente la norma de 60-90 cm.</p>
+                    <p>• Toda instalación eléctrica o a gas debe responder estrictamente a las normativas chilenas vigentes (SEC / DS66/2007).</p>
+                `;
+            } else {
+                body.innerHTML = `
+                    <p class="font-bold text-gray-900">CONDICIONES GENERALES Y EXCLUSIONES DE MANTENIMIENTO:</p>
+                    <p class="mt-2">• Las mantenciones se aplican directamente sobre el producto y no contemplan reparaciones estructurales en el inmueble.</p>
+                    <p>• No se incluyen repuestos por desgaste o fallas mecánicas previas (como bombas de drenaje, correas o poleas rotas), los cuales se cobrarán como adicionales.</p>
+                    <p>• En Termos Eléctricos, el mantenimiento incluye el suministro del Ánodo de Magnesio anticorrosión.</p>
+                    <p>• En Calefon, la mantención incluye el kit hidráulico de recambio bajo normas SEC.</p>
+                    <p>• En Refrigeradores, los filtros de agua de recambio se cobrarán de manera separada.</p>
+                `;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        // Setup Inicial
+        filterCategory('all');
+        navigate('home');
+    </script>
+</body>
+</html>
